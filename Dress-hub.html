@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dress·Hub — Style That Speaks For Itself</title>
+<meta name="description" content="Dress·Hub is a boutique curating ready-made dresses for every occasion — take the style quiz and find your perfect fit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F6F2EA;
+    --ivory-deep:#ECE3D5;
+    --paper:#FFFFFF;
+    --ink:#18140F;
+    --ink-soft:#453D33;
+    --muted:#8A8072;
+    --clay:#A9463C;
+    --clay-dark:#7F332B;
+    --gold:#B08D57;
+    --line:rgba(24,20,15,.13);
+    --line-strong:rgba(24,20,15,.24);
+    --shadow-sm:0 2px 10px rgba(24,20,15,.06);
+    --shadow-md:0 20px 44px -20px rgba(24,20,15,.32);
+    --container:1220px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+  }
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);
+    font-family:'Jost',sans-serif;font-weight:400;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  h1,h2,h3,h4{font-family:'Bodoni Moda',serif;font-weight:500;margin:0;color:var(--ink);}
+  p{margin:0;}
+  button{font-family:inherit;cursor:pointer;}
+  select{font-family:inherit;}
+  .container{max-width:var(--container);margin:0 auto;padding:0 32px;}
+  section{position:relative;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--clay-dark);font-weight:500;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--clay-dark);}
+
+  .section-head{max-width:600px;margin-bottom:60px;}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:16px;line-height:1.12;font-weight:400;}
+  .section-head h2 em{font-style:italic;color:var(--clay-dark);}
+  .section-head p{margin-top:18px;color:var(--muted);font-size:1.02rem;max-width:480px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head.center .eyebrow{justify-content:center;}
+  .section-head.center .eyebrow::before{display:none;}
+  .section-head.center p{margin-left:auto;margin-right:auto;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 32px;font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+    border-radius:0;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--ink);color:var(--ivory);}
+  .btn-primary:hover{background:var(--clay-dark);transform:translateY(-2px);box-shadow:0 16px 28px -14px rgba(127,51,43,.55);}
+  .btn-ghost{background:transparent;color:var(--paper);border-color:rgba(255,255,255,.6);}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff;transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line-strong);}
+  .btn-outline:hover{border-color:var(--ink);background:var(--ink);color:var(--ivory);transform:translateY(-2px);}
+  .btn-block{width:100%;}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ================= NAV ================= */
+  .site-nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:26px 0;transition:background .35s ease,padding .35s ease,box-shadow .35s ease,border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  .site-nav.scrolled{background:rgba(246,242,234,.94);backdrop-filter:blur(10px);padding:16px 0;border-color:var(--line);box-shadow:var(--shadow-sm);}
+  .site-nav .container{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;}
+  .nav-left,.nav-right{display:flex;align-items:center;gap:32px;}
+  .nav-right{justify-content:flex-end;}
+  .brand{
+    font-family:'Bodoni Moda',serif;font-size:1.5rem;font-weight:500;letter-spacing:.05em;
+    color:var(--paper);transition:color .35s ease;justify-self:center;
+  }
+  .site-nav.scrolled .brand{color:var(--ink);}
+  .nav-links a{
+    font-size:.76rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);
+    position:relative;padding:4px 0;transition:color .35s ease;
+  }
+  .site-nav.scrolled .nav-links a{color:var(--ink-soft);}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:currentColor;transition:width .3s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;z-index:1200;justify-self:end;}
+  .nav-toggle span{width:24px;height:1.5px;background:var(--paper);transition:.3s ease;}
+  .site-nav.scrolled .nav-toggle span{background:var(--ink);}
+  .nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--ink);z-index:1100;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+    opacity:0;visibility:hidden;transform:translateY(-12px);
+    transition:opacity .4s ease,transform .4s ease,visibility .4s;
+  }
+  .mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
+  .mobile-menu a{color:var(--ivory);font-family:'Bodoni Moda',serif;font-size:1.8rem;font-weight:500;}
+  .mobile-menu a:hover{color:var(--gold);}
+
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    background:linear-gradient(180deg, rgba(15,12,9,.5), rgba(15,12,9,.68) 55%, var(--ink) 100%),
+      url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:22px;border:1px solid rgba(255,255,255,.35);pointer-events:none;z-index:2;
+  }
+  .hero .container{position:relative;z-index:3;padding-top:60px;padding-bottom:60px;text-align:center;display:flex;flex-direction:column;align-items:center;}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:14px;color:var(--ivory-deep);
+    font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;margin-bottom:30px;
+  }
+  .hero-eyebrow::before,.hero-eyebrow::after{content:"";width:30px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(2.8rem,7vw,5.4rem);color:var(--paper);line-height:1.04;letter-spacing:-.01em;
+    max-width:820px;font-weight:400;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:400;}
+  .hero-tagline{
+    margin-top:24px;font-size:clamp(1rem,1.5vw,1.2rem);color:rgba(255,255,255,.82);
+    max-width:440px;font-weight:300;letter-spacing:.02em;
+  }
+  .hero-actions{margin-top:42px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+  .hero-scroll{
+    position:absolute;right:38px;bottom:40px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;
+    color:rgba(255,255,255,.7);
+  }
+  .hero-scroll span{
+    writing-mode:vertical-rl;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;
+  }
+  .hero-scroll .line{width:1px;height:44px;background:linear-gradient(to bottom, rgba(255,255,255,.9), transparent);animation:scrollpulse 2.4s ease-in-out infinite;}
+  @keyframes scrollpulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+  .strip{background:var(--ink);overflow:hidden;padding:17px 0;border-top:1px solid rgba(255,255,255,.1);}
+  .strip-track{display:flex;width:max-content;animation:marquee 30s linear infinite;}
+  .strip-track span{
+    color:var(--ivory-deep);font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;
+    padding:0 36px;display:inline-flex;align-items:center;gap:36px;white-space:nowrap;font-weight:500;
+  }
+  .strip-track span::after{content:"◆";color:var(--gold);font-size:.55rem;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ================= QUIZ ================= */
+  .quiz-section{padding:130px 0;background:var(--ivory);}
+  .quiz-card{
+    max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line);
+    box-shadow:var(--shadow-md);overflow:hidden;
+  }
+  .quiz-progress{height:3px;background:var(--ivory-deep);}
+  .quiz-progress-bar{height:100%;background:linear-gradient(90deg,var(--clay),var(--gold));width:0%;transition:width .5s cubic-bezier(.65,0,.35,1);}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;padding:24px 44px 0;}
+  .quiz-meta span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+  .quiz-restart{background:none;border:none;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-dark);font-weight:500;text-decoration:underline;text-underline-offset:3px;}
+  .quiz-body{padding:30px 44px 48px;min-height:340px;position:relative;}
+  .quiz-panel{transition:opacity .38s ease, transform .38s ease;opacity:1;transform:translateX(0);}
+  .quiz-panel.leaving{opacity:0;transform:translateX(-26px);}
+  .quiz-panel.entering-start{opacity:0;transform:translateX(26px);}
+  .quiz-question{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:32px;line-height:1.28;text-align:center;font-weight:400;}
+  .quiz-options{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .quiz-option{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 26px;border:1px solid var(--line-strong);background:var(--ivory);
+    transition:border-color .25s ease, background .25s ease, transform .2s ease, color .25s ease;
+    font-size:.92rem;color:var(--ink-soft);font-weight:500;letter-spacing:.03em;
+  }
+  .quiz-option:hover{border-color:var(--ink);background:#fff;transform:translateY(-3px);}
+  .quiz-option.selected{border-color:var(--ink);background:var(--ink);color:var(--ivory);}
+  .quiz-option .swatch{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:0 0 14px;}
+  .quiz-back{
+    margin-top:32px;background:none;border:none;color:var(--muted);font-size:.8rem;font-weight:500;
+    display:flex;align-items:center;gap:8px;letter-spacing:.03em;justify-content:center;width:100%;
+  }
+  .quiz-back:hover{color:var(--clay-dark);}
+
+  .quiz-result{display:flex;gap:30px;align-items:stretch;text-align:left;}
+  .quiz-result-img{width:180px;flex:0 0 180px;overflow:hidden;}
+  .quiz-result-img img{width:100%;height:100%;object-fit:cover;}
+  .quiz-result-copy .eyebrow{margin-bottom:12px;}
+  .quiz-result h3{font-size:1.55rem;margin-top:4px;font-weight:400;}
+  .quiz-result p{color:var(--muted);margin-top:12px;font-size:.94rem;line-height:1.65;}
+  .quiz-result-price{font-family:'Bodoni Moda',serif;font-size:1.35rem;color:var(--clay-dark);margin-top:14px;}
+  .quiz-result-actions{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap;}
+  @media (max-width:560px){
+    .quiz-result{flex-direction:column;text-align:center;}
+    .quiz-result-img{width:100%;height:220px;}
+  }
+
+  /* ================= COLLECTION ================= */
+  .collection-section{padding:130px 0;background:var(--paper);}
+  .collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  .dress-card{background:var(--paper);position:relative;overflow:hidden;}
+  .dress-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ivory-deep);}
+  .dress-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;}
+  .dress-card:hover .dress-img img{transform:scale(1.07);}
+  .dress-overlay{
+    position:absolute;inset:0;background:linear-gradient(180deg, transparent 55%, rgba(24,20,15,.82));
+    display:flex;align-items:flex-end;padding:20px;opacity:0;transition:opacity .35s ease;
+  }
+  .dress-card:hover .dress-overlay{opacity:1;}
+  .dress-overlay a{
+    color:var(--ivory);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+    border-bottom:1px solid var(--gold);padding-bottom:3px;
+  }
+  .dress-info{padding:20px 6px 8px;}
+  .dress-info h3{font-size:.98rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;}
+  .dress-info p{color:var(--muted);font-size:.82rem;margin-top:8px;line-height:1.6;min-height:52px;}
+  .dress-price{font-family:'Bodoni Moda',serif;font-size:1.05rem;color:var(--clay-dark);margin-top:10px;}
+  @media (max-width:980px){.collection-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.collection-grid{grid-template-columns:1fr;}}
+
+  /* ================= TESTIMONIALS ================= */
+  .testi-section{padding:130px 0;background:var(--ink);color:var(--ivory);}
+  .testi-section .eyebrow{color:var(--gold);}
+  .testi-section .eyebrow::before{background:var(--gold);}
+  .testi-section .section-head h2{color:var(--paper);}
+  .testi-section .section-head h2 em{color:var(--gold);}
+  .testi-section .section-head p{color:rgba(255,255,255,.6);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);}
+  .testi-card{background:var(--ink);padding:38px 32px;}
+  .testi-mark{font-family:'Bodoni Moda',serif;font-size:2.6rem;color:var(--gold);line-height:1;font-style:italic;}
+  .testi-quote{font-size:.94rem;line-height:1.75;color:rgba(255,255,255,.85);margin-top:8px;min-height:110px;}
+  .testi-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-top:20px;}
+  .testi-person{margin-top:14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);}
+  .testi-name{font-size:.88rem;font-weight:500;color:var(--paper);letter-spacing:.03em;}
+  .testi-occasion{font-size:.76rem;color:rgba(255,255,255,.5);margin-top:3px;}
+  @media (max-width:900px){.testi-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.testi-grid{grid-template-columns:1fr;}}
+
+  /* ================= ORDER / CONTACT ================= */
+  .order-section{padding:130px 0;background:var(--ivory);}
+  .order-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:74px;align-items:start;}
+  .order-info h2{font-size:clamp(2rem,3.2vw,2.6rem);line-height:1.18;margin-top:16px;font-weight:400;}
+  .order-info h2 em{font-style:italic;color:var(--clay-dark);}
+  .order-info>p{margin-top:18px;color:var(--muted);max-width:420px;}
+  .order-facts{margin-top:42px;display:flex;flex-direction:column;gap:22px;}
+  .order-fact{display:flex;gap:16px;align-items:flex-start;}
+  .order-fact .icon{
+    width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--paper);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:var(--clay-dark);
+  }
+  .order-fact strong{display:block;font-size:.94rem;color:var(--ink);}
+  .order-fact span{font-size:.86rem;color:var(--muted);}
+
+  .order-form{background:var(--paper);border:1px solid var(--line);padding:46px;box-shadow:var(--shadow-md);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .field{margin-bottom:22px;position:relative;}
+  .field label{
+    display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+    color:var(--muted);margin-bottom:9px;
+  }
+  .field input,.field textarea,.field select{
+    width:100%;border:1px solid var(--line-strong);background:var(--ivory);
+    padding:13px 15px;font-family:inherit;font-size:.95rem;color:var(--ink);
+    transition:border-color .25s ease, background .25s ease;appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318140F' stroke-width='2'%3e%3cpath d='m6 9 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat:no-repeat;background-position:right 15px center;background-size:16px;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--ink);background:#fff;}
+  .field textarea{resize:vertical;min-height:110px;}
+  .field-error{font-size:.76rem;color:#B23A2E;margin-top:6px;display:none;}
+  .field.invalid input,.field.invalid textarea,.field.invalid select{border-color:#B23A2E;}
+  .field.invalid .field-error{display:block;}
+  .form-note{font-size:.78rem;color:var(--muted);margin-top:-6px;margin-bottom:22px;}
+  .form-success{display:none;text-align:center;padding:30px 10px 6px;}
+  .form-success.show{display:block;}
+  .form-success .check{
+    width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--ivory);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.4rem;
+  }
+  .form-success h3{font-size:1.35rem;margin-bottom:8px;font-weight:400;}
+  .form-success p{color:var(--muted);font-size:.92rem;}
+  @media (max-width:560px){.form-row{grid-template-columns:1fr;}}
+
+  /* ================= FOOTER ================= */
+  footer{background:var(--ink);color:rgba(255,255,255,.75);padding:84px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.14);}
+  .footer-brand{font-family:'Bodoni Moda',serif;font-size:1.6rem;color:var(--paper);letter-spacing:.04em;}
+  .footer-grid p{margin-top:16px;font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.55);max-width:280px;}
+  .footer-col h4{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+  .footer-col ul li{margin-bottom:12px;}
+  .footer-col ul li a{font-size:.9rem;color:rgba(255,255,255,.7);transition:color .2s ease;}
+  .footer-col ul li a:hover{color:var(--paper);}
+  .footer-social{display:flex;gap:12px;margin-top:20px;}
+  .footer-social a{
+    width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+    display:flex;align-items:center;justify-content:center;transition:.25s ease;
+  }
+  .footer-social a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:.78rem;color:rgba(255,255,255,.45);flex-wrap:wrap;gap:12px;}
+  @media (max-width:820px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .nav-toggle{display:flex;}
+    .site-nav .container{grid-template-columns:1fr auto 1fr;}
+    .order-grid{grid-template-columns:1fr;gap:56px;}
+    .order-form{padding:34px 26px;}
+  }
+  @media (max-width:640px){
+    .container{padding:0 22px;}
+    .quiz-body{padding:26px 24px 36px;}
+    .quiz-meta{padding:22px 24px 0;}
+    .hero::before{inset:12px;}
+  }
+</style>
+</head>
+<body>
+
+<noscript><div style="background:#18140F;color:#F6F2EA;text-align:center;padding:14px;font-family:sans-serif;font-size:.85rem;">Please enable JavaScript to use the style quiz and order form on this page.</div></noscript>
+
+<!-- ============ NAV ============ -->
+<header class="site-nav" id="siteNav">
+  <div class="container">
+    <nav class="nav-links nav-left">
+      <a href="#collection">Collection</a>
+      <a href="#quiz">Style Quiz</a>
+    </nav>
+    <a href="#home" class="brand">Dress·Hub</a>
+    <nav class="nav-links nav-right">
+      <a href="#testimonials">Reviews</a>
+      <a href="#order" class="btn btn-outline" style="padding:10px 22px;">Order</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#collection">Collection</a>
+  <a href="#quiz">Style Quiz</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#order">Contact</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container">
+    <span class="hero-eyebrow">Ready-Made · Made For You</span>
+    <h1>Style that <em>speaks</em><br>for itself.</h1>
+    <p class="hero-tagline">Curated ready-made dresses for every occasion — take the style quiz and let us find the one that's already yours.</p>
+    <div class="hero-actions">
+      <a href="#quiz" class="btn btn-primary">Take The Style Quiz</a>
+      <a href="#collection" class="btn btn-ghost">View Collection</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll To Explore</span><span class="line"></span></div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>
+      <span>Ready-Made &amp; In Stock</span>
+      <span>Free Size Exchange</span>
+      <span>Curated Collections</span>
+      <span>New Styles Weekly</span>
+      <span>Ready-Made &amp; In Stock</span>
+      <span>Free Size Exchange</span>
+      <span>Curated Collections</span>
+      <span>New Styles Weekly</span>
+    </span>
+  </div>
+</div>
+
+<!-- ============ QUIZ ============ -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">Not Sure What To Choose</span>
+      <h2>Find <em>your</em> dress.</h2>
+      <p>Answer five quick questions about occasion, style, color, fit and budget — we'll recommend the piece that fits.</p>
+    </div>
+
+    <div class="quiz-card reveal">
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+      <div class="quiz-meta">
+        <span id="quizStepLabel">Question 1 of 5</span>
+        <button type="button" class="quiz-restart" id="quizRestart" hidden>Start Over</button>
+      </div>
+      <div class="quiz-body">
+        <div class="quiz-panel" id="quizPanel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="collection-section" id="collection">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Collection</span>
+      <h2>Ten looks. <em>Ready</em> now.</h2>
+      <p>Every piece is in stock and ready to ship — no waiting, no made-to-order delays. Free size exchange within 7 days.</p>
+    </div>
+    <div class="collection-grid reveal" id="collectionGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Loved By Our Customers</span>
+      <h2>Words from our <em>clientele</em>.</h2>
+      <p>Real reviews from real occasions we've had the joy of dressing.</p>
+    </div>
+    <div class="testi-grid reveal" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ORDER / CONTACT ============ -->
+<section class="order-section" id="order">
+  <div class="container order-grid">
+    <div class="order-info reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Let's find your <em>perfect</em> fit.</h2>
+      <p>Tell us about your occasion and size, and we'll follow up within one business day with availability and styling advice.</p>
+
+      <div class="order-facts">
+        <div class="order-fact">
+          <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 0 1 2-2h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5z"/></svg></span>
+          <div><strong>(555) 418-2290</strong><span>Mon–Sat, 10am–7pm</span></div>
+        </div>
+        <div class="order-fact">
+          <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><strong>hello@dresshub.example</strong><span>We reply within 24 hours</span></div>
+        </div>
+        <div class="order-fact">
+          <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><strong>27 Linden Street, Harbor Quarter</strong><span>In-store fittings by appointment</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-form-wrap">
+      <form class="order-form reveal" id="orderForm" novalidate>
+        <div id="formFields">
+          <div class="form-row">
+            <div class="field" id="field-name">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <div class="field-error">Please enter your name.</div>
+            </div>
+            <div class="field" id="field-phone">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+              <div class="field-error">Please enter a phone number.</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" id="field-email">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <div class="field-error">Please enter a valid email.</div>
+            </div>
+            <div class="field" id="field-size">
+              <label for="size">Size</label>
+              <select id="size" name="size" required>
+                <option value="">Select size</option>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+              <div class="field-error">Please select a size.</div>
+            </div>
+          </div>
+          <div class="field" id="field-dress">
+            <label for="preferredDress">Preferred Dress</label>
+            <select id="preferredDress" name="preferredDress" required>
+              <option value="">Select a dress</option>
+              <option value="Not sure yet — surprise me">Not sure yet — surprise me</option>
+            </select>
+            <div class="field-error">Please select a dress.</div>
+          </div>
+          <div class="field" id="field-message">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Occasion, color preference, styling notes..." required></textarea>
+            <div class="field-error">Please add a short message.</div>
+          </div>
+          <p class="form-note">Fields marked required must be completed before we can follow up.</p>
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Send Inquiry</button>
+        </div>
+
+        <div class="form-success" id="formSuccess" tabindex="-1" aria-live="polite">
+          <div class="check">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>Thank you, <span id="successName">friend</span>!</h3>
+          <p>Your inquiry has been received. Our styling team will reach out shortly to confirm size, fit, and delivery.</p>
+          <button type="button" class="btn btn-outline" id="formReset" style="margin-top:22px;">Send Another Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Dress·Hub</div>
+        <p>A boutique curating ready-made dresses for every occasion, size, and story — in the heart of the Harbor Quarter.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 17c1-3.5 1-6 1-6a2.5 2.5 0 0 1 5 0c0 2-1.5 4-3 4"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M15 3c0 3 2 5 5 5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#quiz">Style Quiz</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#order">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Occasions</h4>
+        <ul>
+          <li><a href="#quiz">Wedding Guest</a></li>
+          <li><a href="#quiz">Office</a></li>
+          <li><a href="#quiz">Date Night</a></li>
+          <li><a href="#quiz">Festival</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li>Mon – Fri: 10am – 7pm</li>
+          <li>Saturday: 10am – 5pm</li>
+          <li>Sunday: Closed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Dress·Hub Boutique. All rights reserved.</span>
+      <span>Designed to be worn, not just seen.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Nav scroll + mobile toggle ---------------- */
+  var siteNav = document.getElementById('siteNav');
+  var onScroll = function(){
+    if(window.scrollY > 40){ siteNav.classList.add('scrolled'); }
+    else{ siteNav.classList.remove('scrolled'); }
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){
+    var isOpen = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobileMenu.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------------- Scroll reveal ---------------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ================= DRESS DATA ================= */
+  var DRESSES = [
+    { id:'d1', name:'The Ivory Wrap', desc:'Tailored wrap silhouette in soft ivory crepe with a cinched waist and knee-length hem.', price:68,
+      img:'https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=800&q=80',
+      occasions:['office','casual'], styles:['minimal'], color:'white', fit:'regular' },
+    { id:'d2', name:'Midnight Slip', desc:'Bias-cut satin slip dress with a plunge back, pooling gently at the ankle.', price:78,
+      img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+      occasions:['party','datenight'], styles:['minimal','trendy'], color:'black', fit:'slim' },
+    { id:'d3', name:'Scarlet Bloom', desc:'Fitted red bodycon with sculpted seams and a thigh-high slit.', price:85,
+      img:'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80',
+      occasions:['party','datenight'], styles:['western','trendy'], color:'red', fit:'slim' },
+    { id:'d4', name:'Blush Petal', desc:'Soft pink tiered midi with delicate ruffle trim and puff sleeves.', price:62,
+      img:'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80',
+      occasions:['datenight','festival'], styles:['trendy'], color:'pink', fit:'regular' },
+    { id:'d5', name:'Azure Drift', desc:'Relaxed linen-blend shirt dress in dusty blue with roll-tab sleeves and a tie waist.', price:58,
+      img:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80',
+      occasions:['casual','office'], styles:['minimal','western'], color:'blue', fit:'relaxed' },
+    { id:'d6', name:'Emerald Wrap Gown', desc:'Floor-length emerald gown with a hand-embroidered bodice and flowing drape.', price:145,
+      img:'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80',
+      occasions:['wedding','party'], styles:['indowestern','ethnic'], color:'green', fit:'regular' },
+    { id:'d7', name:'Golden Hour Anarkali', desc:'Mustard-gold anarkali with intricate embroidery and a flared silhouette.', price:165,
+      img:'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80',
+      occasions:['wedding','festival'], styles:['traditional','ethnic'], color:'yellow', fit:'relaxed' },
+    { id:'d8', name:'Violet Reverie', desc:'Flowing purple cape-sleeve dress with metallic thread detailing.', price:98,
+      img:'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=80',
+      occasions:['party','festival'], styles:['indowestern','trendy'], color:'purple', fit:'oversized' },
+    { id:'d9', name:'Noir Tailored Shift', desc:'Structured black shift dress with clean lines, welt pockets, and a back zip.', price:72,
+      img:'https://images.unsplash.com/photo-1550639525-c97d455acf70?auto=format&fit=crop&w=800&q=80',
+      occasions:['office','casual'], styles:['minimal'], color:'black', fit:'regular' },
+    { id:'d10', name:'Sunset Festival Maxi', desc:'Sun-washed ochre maxi with billowing sleeves and a tiered boho hem.', price:90,
+      img:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
+      occasions:['festival','casual'], styles:['trendy','ethnic'], color:'yellow', fit:'oversized' }
+  ];
+
+  /* ================= RENDER COLLECTION ================= */
+  var collectionGrid = document.getElementById('collectionGrid');
+  var preferredDressSelect = document.getElementById('preferredDress');
+  DRESSES.forEach(function(dress){
+    var card = document.createElement('div');
+    card.className = 'dress-card';
+    card.innerHTML =
+      '<div class="dress-img"><img src="'+dress.img+'" alt="'+dress.name+'" loading="lazy">'+
+        '<div class="dress-overlay"><a href="#order" class="dress-order" data-dress="'+dress.name+'">Quick Order</a></div>'+
+      '</div>'+
+      '<div class="dress-info">'+
+        '<h3>'+dress.name+'</h3>'+
+        '<p>'+dress.desc+'</p>'+
+        '<div class="dress-price">$'+dress.price+'</div>'+
+      '</div>';
+    collectionGrid.appendChild(card);
+
+    var opt = document.createElement('option');
+    opt.value = dress.name;
+    opt.textContent = dress.name + ' — $' + dress.price;
+    preferredDressSelect.appendChild(opt);
+  });
+  collectionGrid.addEventListener('click', function(e){
+    var link = e.target.closest('.dress-order');
+    if(!link) return;
+    e.preventDefault();
+    selectDress(link.getAttribute('data-dress'));
+    window.location.hash = '#order';
+  });
+
+  function selectDress(dressName){
+    preferredDressSelect.value = dressName;
+    var msg = document.getElementById('message');
+    var text = "I'm interested in the "+dressName+". ";
+    if(msg.value.indexOf(text) === -1){ msg.value = text + msg.value; }
+  }
+
+  /* ================= TESTIMONIALS ================= */
+  var TESTIMONIALS = [
+    {name:'Harper L.', occasion:'Wedding Guest — Emerald Wrap Gown', quote:"The Emerald Wrap Gown made me feel like the best-dressed guest at my cousin's wedding. Fit like it was made for me.", rating:5},
+    {name:'Mia S.', occasion:'Party — Midnight Slip', quote:"The Midnight Slip is effortlessly elegant. I've worn it to two parties already and it never disappoints.", rating:5},
+    {name:'Ava R.', occasion:'Office — Noir Tailored Shift', quote:"Finally, a work dress that doesn't sacrifice style for structure. The Noir Shift is a closet staple now.", rating:5},
+    {name:'Zoe K.', occasion:'Festival — Sunset Festival Maxi', quote:"Wore the Sunset Maxi to a weekend festival and got stopped for compliments all day long.", rating:4},
+    {name:'Layla P.', occasion:'Date Night — Blush Petal', quote:"The Blush Petal dress is romantic without trying too hard. Exactly the vibe I wanted for date night.", rating:5},
+    {name:'Ruby T.', occasion:'Style Quiz — First-Time Customer', quote:"I took the style quiz not expecting much, but it nailed my taste in under a minute. Ordered immediately.", rating:5}
+  ];
+
+  var testiGrid = document.getElementById('testiGrid');
+  TESTIMONIALS.forEach(function(t){
+    var card = document.createElement('div');
+    card.className = 'testi-card';
+    card.innerHTML =
+      '<div class="testi-mark">&ldquo;</div>'+
+      '<p class="testi-quote">'+t.quote+'</p>'+
+      '<div class="testi-stars">'+ '★'.repeat(t.rating) + '☆'.repeat(5-t.rating) +'</div>'+
+      '<div class="testi-person">'+
+        '<div class="testi-name">'+t.name+'</div>'+
+        '<div class="testi-occasion">'+t.occasion+'</div>'+
+      '</div>';
+    testiGrid.appendChild(card);
+  });
+
+  /* ================= QUIZ ================= */
+  var COLOR_SWATCH = {
+    black:'#18140F', white:'#FFFFFF', red:'#B23A2E', pink:'#E191A4',
+    blue:'#3B6E8F', green:'#4C7A5D', yellow:'#D9B44A', purple:'#7A5C8E'
+  };
+
+  var QUESTIONS = [
+    { key:'occasion', title:"What are you shopping for?", options:[
+      {label:'Casual', value:'casual'},
+      {label:'Party', value:'party'},
+      {label:'Wedding', value:'wedding'},
+      {label:'Office', value:'office'},
+      {label:'Festival', value:'festival'},
+      {label:'Date Night', value:'datenight'}
+    ]},
+    { key:'style', title:"What's your preferred style?", options:[
+      {label:'Western', value:'western'},
+      {label:'Traditional', value:'traditional'},
+      {label:'Ethnic', value:'ethnic'},
+      {label:'Indo-Western', value:'indowestern'},
+      {label:'Minimal', value:'minimal'},
+      {label:'Trendy', value:'trendy'}
+    ]},
+    { key:'color', title:"Which color do you prefer?", options:[
+      {label:'Black', value:'black'},
+      {label:'White', value:'white'},
+      {label:'Red', value:'red'},
+      {label:'Pink', value:'pink'},
+      {label:'Blue', value:'blue'},
+      {label:'Green', value:'green'},
+      {label:'Yellow', value:'yellow'},
+      {label:'Purple', value:'purple'}
+    ]},
+    { key:'fit', title:"What's your preferred fit?", options:[
+      {label:'Regular', value:'regular'},
+      {label:'Slim', value:'slim'},
+      {label:'Relaxed', value:'relaxed'},
+      {label:'Oversized', value:'oversized'}
+    ]},
+    { key:'budget', title:"What's your budget?", options:[
+      {label:'Under $30', value:'u30'},
+      {label:'$30–$50', value:'30-50'},
+      {label:'$50–$100', value:'50-100'},
+      {label:'$100–$150', value:'100-150'},
+      {label:'$150–$250', value:'150-250'}
+    ]}
+  ];
+
+  var BUDGET_RANGES = {
+    'u30':[0,30], '30-50':[30,50], '50-100':[50,100], '100-150':[100,150], '150-250':[150,250]
+  };
+
+  var quizPanel = document.getElementById('quizPanel');
+  var progressBar = document.getElementById('quizProgressBar');
+  var stepLabel = document.getElementById('quizStepLabel');
+  var restartBtn = document.getElementById('quizRestart');
+  var answers = {};
+  var step = 0;
+
+  function labelFor(key, value){
+    var q = QUESTIONS.filter(function(qq){ return qq.key === key; })[0];
+    if(!q) return value;
+    var opt = q.options.filter(function(o){ return o.value === value; })[0];
+    return opt ? opt.label : value;
+  }
+
+  function buildQuestionHTML(q, index){
+    var isColor = q.key === 'color';
+    var optionsHTML = q.options.map(function(opt){
+      var swatch = isColor ? '<span class="swatch" style="background:'+COLOR_SWATCH[opt.value]+';"></span>' : '';
+      return '<button type="button" class="quiz-option" data-value="'+opt.value+'" data-key="'+q.key+'">'+
+        swatch+'<span>'+opt.label+'</span></button>';
+    }).join('');
+    var backHTML = index > 0 ? '<button type="button" class="quiz-back" id="quizBack">← Back</button>' : '';
+    return '<h3 class="quiz-question">'+q.title+'</h3><div class="quiz-options">'+optionsHTML+'</div>'+backHTML;
+  }
+
+  function scoreDress(dress, ans){
+    var score = 0;
+    if(dress.styles.indexOf(ans.style) !== -1) score += 3;
+    if(dress.occasions.indexOf(ans.occasion) !== -1) score += 3;
+    if(dress.color === ans.color) score += 3;
+    if(dress.fit === ans.fit) score += 2;
+    var range = BUDGET_RANGES[ans.budget];
+    if(dress.price >= range[0] && dress.price <= range[1]) score += 2;
+    else{
+      var dist = dress.price < range[0] ? range[0]-dress.price : dress.price-range[1];
+      score -= Math.min(dist/40, 3);
+    }
+    return score;
+  }
+
+  function recommend(ans){
+    var best = null, bestScore = -Infinity;
+    DRESSES.forEach(function(dress){
+      var s = scoreDress(dress, ans);
+      if(s > bestScore){ bestScore = s; best = dress; }
+    });
+    return best;
+  }
+
+  function buildResultHTML(){
+    var dress = recommend(answers);
+    var occ = labelFor('occasion', answers.occasion).toLowerCase();
+    var style = labelFor('style', answers.style).toLowerCase();
+    var color = labelFor('color', answers.color).toLowerCase();
+    var fit = labelFor('fit', answers.fit).toLowerCase();
+    return '<div class="quiz-result">'+
+      '<div class="quiz-result-img"><img src="'+dress.img+'" alt="'+dress.name+'"></div>'+
+      '<div class="quiz-result-copy">'+
+        '<span class="eyebrow">Your Match</span>'+
+        '<h3>'+dress.name+'</h3>'+
+        '<p>Perfect for '+occ+', in a '+style+' style with '+fit+' fit — a nod to your love of '+color+'. '+dress.desc+'</p>'+
+        '<div class="quiz-result-price">$'+dress.price+'</div>'+
+        '<div class="quiz-result-actions">'+
+          '<a href="#order" class="btn btn-primary" id="quizOrderBtn">Order This Dress</a>'+
+          '<button type="button" class="btn btn-outline" id="quizRetake">Retake Quiz</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  function transitionTo(html){
+    quizPanel.classList.add('leaving');
+    setTimeout(function(){
+      quizPanel.innerHTML = html;
+      quizPanel.classList.add('entering-start');
+      quizPanel.classList.remove('leaving');
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          quizPanel.classList.remove('entering-start');
+        });
+      });
+      bindPanelEvents();
+    }, 220);
+  }
+
+  function renderStep(){
+    if(step < QUESTIONS.length){
+      var q = QUESTIONS[step];
+      stepLabel.textContent = 'Question '+(step+1)+' of '+QUESTIONS.length;
+      progressBar.style.width = ((step)/QUESTIONS.length*100)+'%';
+      restartBtn.hidden = step === 0;
+      transitionTo(buildQuestionHTML(q, step));
+    } else {
+      stepLabel.textContent = 'Your Recommendation';
+      progressBar.style.width = '100%';
+      restartBtn.hidden = false;
+      transitionTo(buildResultHTML());
+    }
+  }
+
+  function bindPanelEvents(){
+    var options = quizPanel.querySelectorAll('.quiz-option');
+    options.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(quizPanel.dataset.locked === '1') return;
+        quizPanel.dataset.locked = '1';
+        options.forEach(function(o){ o.classList.remove('selected'); });
+        btn.classList.add('selected');
+        answers[btn.getAttribute('data-key')] = btn.getAttribute('data-value');
+        setTimeout(function(){
+          quizPanel.dataset.locked = '0';
+          step++;
+          renderStep();
+        }, 420);
+      });
+    });
+
+    var back = document.getElementById('quizBack');
+    if(back){
+      back.addEventListener('click', function(){
+        step = Math.max(0, step-1);
+        renderStep();
+      });
+    }
+
+    var orderBtn = document.getElementById('quizOrderBtn');
+    if(orderBtn){
+      orderBtn.addEventListener('click', function(){
+        var dress = recommend(answers);
+        selectDress(dress.name);
+      });
+    }
+
+    var retakeBtn = document.getElementById('quizRetake');
+    if(retakeBtn){
+      retakeBtn.addEventListener('click', function(){
+        answers = {}; step = 0; renderStep();
+      });
+    }
+  }
+
+  restartBtn.addEventListener('click', function(){
+    answers = {}; step = 0; renderStep();
+  });
+
+  renderStep();
+
+  /* ================= ORDER FORM ================= */
+  var orderForm = document.getElementById('orderForm');
+  var formFields = document.getElementById('formFields');
+  var formSuccess = document.getElementById('formSuccess');
+  var submitBtn = document.getElementById('submitBtn');
+
+  function validateField(id, checkFn){
+    var field = document.getElementById('field-'+id);
+    var input = document.getElementById(id);
+    var valid = checkFn(input.value.trim());
+    field.classList.toggle('invalid', !valid);
+    return valid;
+  }
+
+  orderForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var validName = validateField('name', function(v){ return v.length > 1; });
+    var validPhone = validateField('phone', function(v){ return v.length >= 7; });
+    var validEmail = validateField('email', function(v){ return emailPattern.test(v); });
+    var validSize = validateField('size', function(v){ return v.length > 0; });
+    var validDress = validateField('dress', function(v){ return v.length > 0; });
+    var validMessage = validateField('message', function(v){ return v.length > 3; });
+
+    if(!(validName && validPhone && validEmail && validSize && validDress && validMessage)){
+      var firstInvalid = orderForm.querySelector('.field.invalid input, .field.invalid textarea, .field.invalid select');
+      if(firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    setTimeout(function(){
+      document.getElementById('successName').textContent = document.getElementById('name').value.trim().split(' ')[0];
+      formFields.style.display = 'none';
+      formSuccess.classList.add('show');
+      formSuccess.focus();
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Inquiry';
+    }, 900);
+  });
+
+  document.getElementById('formReset').addEventListener('click', function(){
+    orderForm.reset();
+    orderForm.querySelectorAll('.field').forEach(function(f){ f.classList.remove('invalid'); });
+    formSuccess.classList.remove('show');
+    formFields.style.display = 'block';
+  });
+
+})();
+</script>
+</body>
+</html>
