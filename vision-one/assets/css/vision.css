@@ -104,10 +104,27 @@ strong{color:var(--ink);font-weight:600;}
 .h-display{font-size:clamp(2.9rem,6.2vw,5.4rem);line-height:1.02;letter-spacing:-.022em;}
 .h1{font-size:clamp(2.4rem,5vw,4rem);}
 .h2{font-size:clamp(1.95rem,3.7vw,3rem);}
+.heading-color {
+  color: white;
+}
 .h3{font-size:clamp(1.4rem,2.1vw,1.75rem);}
+/* Titles */
+.insight-title {
+  margin-top: 12px;
+  color: #ffffff;
+}
+
+/* Paragraphs */
+.insight-text {
+  margin-top: 10px;
+  color: #cccccc;
+}
 .h4{font-size:1.16rem;}
 .serif-accent{font-style:italic;color:var(--blue);}
 .lede{font-size:clamp(1.06rem,1.5vw,1.22rem);line-height:1.6;color:var(--muted);max-width:56ch;}
+.paragraph-color {
+  color: white;
+}
 .measure{max-width:60ch;}
 
 .on-dark{color:var(--on-dark-muted);}
@@ -730,6 +747,9 @@ section{position:relative;}
 .footer-brand .brand{margin-bottom:18px;}
 .footer-brand .brand-text .b1{color:#fff;}
 .footer-brand p{max-width:34ch;font-size:.92rem;}
+.footer-description {
+    color: #ffffff;
+}
 .footer-col h5{color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-bottom:18px;}
 .footer-col li{margin-bottom:11px;}
 .footer-col a{font-size:.9rem;color:var(--on-dark-muted);transition:color .3s;}
