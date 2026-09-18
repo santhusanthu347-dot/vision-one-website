@@ -261,8 +261,18 @@ strong{color:var(--ink);font-weight:600;}
 .nav-links a.active{color:#fff;}
 .site-header.is-scrolled .nav-links a.active{color:var(--ink);}
 .nav-links a.active::after{content:"";position:absolute;left:15px;right:15px;bottom:2px;height:2px;background:var(--cyan);}
+
+/* Services dropdown */
+.dropdown{position:relative;}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;padding:8px 0;background:var(--navy);border-top:2px solid var(--cyan);box-shadow:var(--shadow-md);}
+.dropdown:hover .dropdown-menu{display:block;}
+.site-header .nav-links .dropdown-menu a{display:block;padding:12px 18px;color:var(--on-dark-muted);}
+.site-header .nav-links .dropdown-menu a:hover{background:var(--blue);color:#fff;}
+
 .nav-cta{display:flex;align-items:center;gap:16px;}
 .nav-cta .btn{padding:12px 22px;font-size:.82rem;}
+
+.site-logo{margin-left:-30px;}
 
 .hamburger{display:none;width:46px;height:46px;border:1.5px solid var(--line-dark-strong);border-radius:3px;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;z-index:1200;}
 .site-header.is-scrolled .hamburger{border-color:var(--line-strong);}

@@ -17,7 +17,10 @@
 
 <header class="site-header">
   <div class="container nav-wrap">
-    <img src="../logos/logo4.png" height="120", width="230">
+    <!-- <img src="../logos/logo4.png" height="120" width="230" class="site-logo"> -->
+     <a href="index.html" aria-label="Vision One — Home">
+  <img src="../logos/logo4.png" height="120" width="230" class="site-logo" alt="Vision One Consulting Solutions">
+</a>
     <!--   <a href="index.html" class="brand" aria-label="Vision One Consulting Solutions — home">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.6"/>
@@ -30,7 +33,15 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
-      <a href="services.html">Services</a>
+      <!-- <a href="services.html">Services</a> -->
+      <div class="dropdown">
+  <a href="services.html">Services ▾</a>
+  <div class="dropdown-menu">
+    <a href="services.html#strategy">Strategy Consulting</a>
+    <a href="services.html#analytics">Analytics Consulting</a>
+    <a href="services.html#operations">Operations Consulting</a>
+  </div>
+</div>
       <a href="success-stories.html">Success Stories</a>
       <a href="industries.html">Industry Expertise</a>
       <a href="contact.html">Contact Us</a>
@@ -68,7 +79,7 @@
     </div>
     <div class="container page-hero-inner">
       <div class="crumb"><a href="index.html">Home</a> / About Us</div>
-      <span class="eyebrow on-dark">About Vision One</span>
+      <span class="dark">About Vision One</span>
       <h1 class="h1">Insight. Execution. <span class="serif-accent">Transformation.</span></h1>
       <div class="page-hero-foot">
         <p class="lede">A boutique consulting firm built on a simple belief: the right insight, executed well, changes what a business is capable of.</p>
@@ -197,7 +208,7 @@
           <h2 class="h2 heading-color" style="margin-top:16px;">How we choose to work.</h2>
           <p class="lede" style="margin-top:18px;color:var(--on-dark-muted);">Five commitments that hold whether an engagement is a two-week diligence sprint or a year-long transformation.</p>
           <div class="values-row" style="margin-top:26px;">
-            <span>Integrity</span><span>Excellence</span><span>Curiosity</span><span>Collaboration</span><span>Impact</span>
+            <span><b>Integrity</b></span><span><b>Excellence</b></span><span><b>Curiosity</b></span><span><b>Collaboration</b></span><span><b>Impact</b></span>
           </div>
         </div>
         <div class="reveal split-media">
@@ -260,7 +271,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="../logos/logo4.png" height="120", width="230">
+        <img src="../logos/logo4.png" height="120" width="230">
         <!--  <a href="index.html" class="brand" aria-label="Vision One Consulting Solutions — home">
           <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.6"/>
@@ -270,7 +281,7 @@
           </svg>
           <span class="brand-text"><span class="b1">VISION ONE</span><span class="b2">Consulting Solutions</span></span>
         </a>  -->
-        <p class="footer-description">Strategy, analytics and operations consulting for businesses navigating complexity and unlocking growth. Seven-plus years turning insight into impact.</p>
+        <p class="footer-description">Strategy, Analytics and Operations Consulting for businesses navigating complexity and unlocking growth. Seven-plus years turning insight into impact.</p>
       </div>
       <div class="footer-col">
         <h5>Company</h5>
@@ -338,7 +349,8 @@
         <div class="field"><label for="pf-name">Name</label><input type="text" id="pf-name" name="name" autocomplete="name" required><span class="field-error"></span></div>
         <div class="field"><label for="pf-email">Email</label><input type="email" id="pf-email" name="email" autocomplete="email" required><span class="field-error"></span></div>
         <div class="field"><label for="pf-phone">Phone</label><input type="tel" id="pf-phone" name="phone" autocomplete="tel" placeholder="Optional"><span class="field-error"></span></div>
-        <div class="field"><label for="pf-service">Service</label>
+        <div class="field"><label for="cf-company">Company</label><input type="text" id="cf-company" name="company" autocomplete="organization" required><span class="field-error"></span></div>
+        <!-- <div class="field"><label for="pf-service">Service</label>
           <select id="pf-service" name="service" required>
             <option value="">Select a service</option>
             <option>Strategy Consulting</option>
@@ -346,7 +358,7 @@
             <option>Operations Consulting</option>
             <option>Not sure yet</option>
           </select><span class="field-error"></span>
-        </div>
+        </div> -->
         <div class="field full"><label for="pf-message">Message</label><textarea id="pf-message" name="message" rows="3" placeholder="Briefly describe your challenge." required></textarea><span class="field-error"></span></div>
       </div>
       <div class="btn-row" style="margin-top:20px;">

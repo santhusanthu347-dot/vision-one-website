@@ -17,7 +17,10 @@
 
 <header class="site-header">
   <div class="container nav-wrap">
-    <img src="../logos/logo4.png" height="120", width="230">
+    <!--<img src="../logos/logo4.png" height="120" width="230" class="site-logo"> -->
+    <a href="index.html" aria-label="Vision One — Home">
+  <img src="../logos/logo4.png" height="120" width="230" class="site-logo" alt="Vision One Consulting Solutions">
+</a>
    <!--  <a href="index.html" class="brand" aria-label="Vision One Consulting Solutions — home">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.6"/>
@@ -30,7 +33,15 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
-      <a href="services.html">Services</a>
+      <!-- <a href="services.html">Services</a> -->
+      <div class="dropdown">
+  <a href="services.html">Services ▾</a>
+  <div class="dropdown-menu">
+    <a href="services.html#strategy">Strategy Consulting</a>
+    <a href="services.html#analytics">Analytics Consulting</a>
+    <a href="services.html#operations">Operations Consulting</a>
+  </div>
+</div>
       <a href="success-stories.html">Success Stories</a>
       <a href="industries.html">Industry Expertise</a>
       <a href="contact.html">Contact Us</a>
@@ -87,7 +98,7 @@
         <div>
           <!--   <span class="eyebrow on-dark hero-eyebrow">Vision One Consulting Solutions</span>   -->
           <h1>Turning insight into <span class="serif-accent">impact.</span></h1>
-          <p class="lede">Strategy, analytics and operations consulting that helps ambitious businesses navigate complexity, unlock growth and create measurable results.</p>
+          <p class="lede">Strategy, Analytics and Operations Consulting that helps ambitious businesses navigate complexity, unlock growth and create measurable results.</p>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" data-modal-open="consultModal">Let's talk
               <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg>
@@ -134,7 +145,7 @@
           <div class="tick-badge"><span class="n">2018</span><span class="l">Building insight-led strategy ever since</span></div>
         </div>
         <div class="reveal">
-          <span class="eyebrow">About Vision One</span>
+          <span class="dark">About Vision One</span>
           <h2 class="h2" style="margin-top:16px;">Insight, execution and innovation, under one roof.</h2>
           <p class="lede" style="margin-top:20px;">With over seven years of industry expertise, Vision One Consulting Solutions partners with businesses to navigate complex challenges and achieve their strategic goals.</p>
           <div class="pillars" style="margin-top:28px;">
@@ -252,7 +263,7 @@
           <span class="card-frame" aria-hidden="true"></span>
           <div class="case-media">
             <span class="c-tag">Strategy</span>
-            <img src="../pngs/inidan 1.png" alt="GenAI startup team planning a go-to-market approach" loading="lazy" decoding="async">
+            <img src="../pngs/ai-go-to-market-strategies.png" alt="GenAI startup team planning a go-to-market approach" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <span class="c-ind">Technology &amp; AI</span>
@@ -265,7 +276,7 @@
           <span class="card-frame" aria-hidden="true"></span>
           <div class="case-media">
             <span class="c-tag">Strategy</span>
-            <img src="../pngs/4.png" alt="Private equity investors in a boardroom discussion" loading="lazy" decoding="async">
+            <img src="../pngs/pq.png" alt="Private equity investors in a boardroom discussion" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <span class="c-ind">Private Equity</span>
@@ -278,7 +289,7 @@
           <span class="card-frame" aria-hidden="true"></span>
           <div class="case-media">
             <span class="c-tag">Strategy</span>
-            <img src="../pngs/indian3.png" alt="Interior of an architecture and design museum" loading="lazy" decoding="async">
+            <img src="../pngs/archtech1.png" alt="Interior of an architecture and design museum" loading="lazy" decoding="async">
           </div>
           <div class="case-body">
             <span class="c-ind">Architecture &amp; Design</span>
@@ -397,7 +408,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="../logos/logo4.png" height="120", width="230">
+        <img src="../logos/logo4.png" height="120" width="230">
         <!--  <a href="index.html" class="brand" aria-label="Vision One Consulting Solutions — home">
           <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.6"/>
@@ -407,7 +418,7 @@
           </svg>
           <span class="brand-text"><span class="b1">VISION ONE</span><span class="b2">Consulting Solutions</span></span>
         </a>  -->
-        <p class="footer-description">Strategy, analytics and operations consulting for businesses navigating complexity and unlocking growth. Seven-plus years turning insight into impact.</p>
+        <p class="footer-description">Strategy, Analytics and Operations Consulting for businesses navigating complexity and unlocking growth. Seven-plus years turning insight into impact.</p>
       </div>
       <div class="footer-col">
         <h5>Company</h5>
@@ -477,7 +488,8 @@
         <div class="field"><label for="pf-name">Name</label><input type="text" id="pf-name" name="name" autocomplete="name" required><span class="field-error"></span></div>
         <div class="field"><label for="pf-email">Email</label><input type="email" id="pf-email" name="email" autocomplete="email" required><span class="field-error"></span></div>
         <div class="field"><label for="pf-phone">Phone</label><input type="tel" id="pf-phone" name="phone" autocomplete="tel" placeholder="Optional"><span class="field-error"></span></div>
-        <div class="field"><label for="pf-service">Service</label>
+        <div class="field"><label for="cf-company">Company</label><input type="text" id="cf-company" name="company" autocomplete="organization" required><span class="field-error"></span></div>
+        <!--<div class="field"><label for="pf-service">Service</label>
           <select id="pf-service" name="service" required>
             <option value="">Select a service</option>
             <option>Strategy Consulting</option>
@@ -485,7 +497,7 @@
             <option>Operations Consulting</option>
             <option>Not sure yet</option>
           </select><span class="field-error"></span>
-        </div>
+        </div> -->
         <div class="field full"><label for="pf-message">Message</label><textarea id="pf-message" name="message" rows="3" placeholder="Briefly describe your challenge." required></textarea><span class="field-error"></span></div>
       </div>
       <div class="btn-row" style="margin-top:20px;">
